@@ -51,7 +51,7 @@ Reset everything:
 
 ## Notes
 
-- Requires `sudo` as `sysctl` writes need root privileges. `get` does not require `sudo`.
+- Requires `sudo` as `sysctl` writes need root privileges. `get` reads directly from `/proc/sys` and does not require `sudo`.
 - Changes are not persistent across reboots. To make them permanent, add the relevant `sysctl` settings to `/etc/sysctl.conf` or a file in `/etc/sysctl.d/`.
 - Interface list is detected at runtime using `ip addr`.
 

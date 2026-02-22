@@ -8,8 +8,8 @@ usage() {
   echo "Usage: $(basename $0) <get|version|reset> [interface...]"
   echo ""
   echo "  get           Show current IGMP and MLD version settings for all detected interfaces"
-  echo "  version       Set IGMP version (2 or 3). MLD version is derived automatically"
-  echo "                (IGMPv3 → MLDv2, IGMPv2 → MLDv1, IGMPv1 → MLD kernel default)"
+  echo "  version       Set IGMP version (2 or 3). MLD version is derived automatically by"
+  echo "                subtracting 1 from the IGMP version."
   echo "                Note: selecting IGMPv1 will return MLD to its kernel default (force_mld_version=0)"
   echo "  reset         Reset all to kernel defaults (force_igmp_version=0, force_mld_version=0)"
   echo "  interface     Optional: one or more interfaces to target (default: all detected)"
@@ -29,8 +29,8 @@ get_versions() {
   printf "%-12s %-20s %-20s\n" "Interface" "force_igmp_version" "force_mld_version"
   printf "%-12s %-20s %-20s\n" "---------" "------------------" "-----------------"
   for iface in "${interfaces[@]}"; do
-    igmp=$(sysctl -n net.ipv4.conf.${iface}.force_igmp_version 2>/dev/null)
-    mld=$(sysctl -n net.ipv6.conf.${iface}.force_mld_version 2>/dev/null)
+    igmp=$(cat /proc/sys/net/ipv4/conf/${iface}/force_igmp_version 2>/dev/null)
+    mld=$(cat /proc/sys/net/ipv6/conf/${iface}/force_mld_version 2>/dev/null)
     printf "%-12s %-20s %-20s\n" "$iface" "${igmp:-n/a}" "${mld:-n/a}"
   done
 }
